@@ -33,9 +33,28 @@
     border-radius: 4px;
 }
 
-  .options {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(10rem,
-  1fr));
-      gap: 1rem;
-  }
+.resultList {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1rem;
+    margin: 0;
+}
+
+.resultList dd {
+    margin: 0;
+}
+
+.download {
+    align-self: flex-start;
+}
+
+.download:disabled {
+    cursor: not-allowed;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem,
+                1fr));
+    gap: 1rem;
+}

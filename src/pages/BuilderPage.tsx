@@ -16,6 +16,11 @@ type CalculateFields = {
   legLength: string;
   ease: string;
 };
+type PatternOptions = {
+  cuffRib: "1x1" | "2x2";
+  heel: "flapGusset" | "shortRow" | "afterthought";
+  toe: "wedge" | "star";
+};
 
 export default function BuilderPage() {
   const [mode, setMode] = useState<Mode>("known");
@@ -33,6 +38,12 @@ export default function BuilderPage() {
     legLength: "",
     ease: "10",
   });
+  const [options, setOptions] = useState<PatternOptions>({
+    cuffRib: "1x1",
+    heel: "flapGusset",
+    toe: "wedge",
+  });
+
   return <div className={styles.page}>
     <h2>Builder</h2>
     <fieldset className={styles.choice}>
@@ -115,39 +126,55 @@ export default function BuilderPage() {
       <legend>Pattern</legend>
       <div className={styles.field}>
         <label htmlFor="cuffRib">Cuff rib</label>
-        <select id="cuffRib">
+        <select id="cuffRib" value={options.cuffRib} onChange={(e) => setOptions({
+          ...options, cuffRib: e.target.value as
+            PatternOptions["cuffRib"]
+        })}>
           <option value="1x1">1x1 rib</option>
           <option value="2x2">2x2 rib</option>
         </select>
       </div>
       <div className={styles.field}>
         <label htmlFor="heelType">Heel Type</label>
-        <select id="heelType">
-          <option value="1">Short row</option>
-          <option value="2">Flap and gusset</option>
-          <option value="3">Afterthought</option>
+        <select id="heelType" value={options.heel} onChange={(e) => setOptions({
+          ...options, heel: e.target.value as PatternOptions["heel"]
+        })}>
+          <option value="flapGusset">Heel flap and gusset</option>
+          <option value="shortRow">Short-row heel</option>
+          <option value="afterthought">Afterthought</option>
         </select>
       </div>
       <div className={styles.field}>
         <label htmlFor="toeType">Toe Type</label>
-        <select id="toeType">
-          <option value="1">Wedge</option>
-          <option value="2">Round</option>
-          <option value="3">Square</option>
+        <select id="toeType" value={options.toe} onChange={(e) => setOptions({
+          ...options, toe: e.target.value as PatternOptions["toe"]
+        })}>
+          <option value="wedge">Wedge toe</option>
+          <option value="star">Star toe</option>
         </select>
       </div>
     </fieldset>
 
-    <div className={styles.result}>
-      Results:
-      Stitches: <span id="result-stitches"></span>
-      Leg Length: <span id="result-legLength"></span>
-      Foot Length: <span id="result-footLength"></span>
-    </div>
-    <button>Download PDF</button>
-    <div>
-      Pattern preview
-    </div>
+    <fieldset className={styles.result}>
+      <legend>Results</legend>
+      <dl className={styles.resultList}>
+        <dt>Stitches</dt>
+        <dd id="result-stitches">–</dd>
+        <dt>Leg length</dt>
+        <dd id="result-legLength">–</dd>
+        <dt>Foot length</dt>
+        <dd id="result-footLength">–</dd>
+      </dl>
+    </fieldset>
+
+    <button type="button" className={styles.download} disabled>
+      Download PDF
+    </button>
+
+    <section>
+      <h3>Pattern preview</h3>
+      <p>Fill in the fields above to see your pattern.</p>
+    </section>
 
   </div>
 }
